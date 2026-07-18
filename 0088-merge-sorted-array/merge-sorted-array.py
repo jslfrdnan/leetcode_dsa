@@ -7,22 +7,15 @@ class Solution(object):
         :type n: int
         :rtype: None Do not return anything, modify nums1 in-place instead.
         """
-        p_nums1 = 0 
-        p_nums2 = 0 
-        temp = [0] * (m + n)
+        i = m - 1
+        j = n - 1
+        k = m + n - 1
 
-        for i in range(m + n):
-            if p_nums2 >= n:
-                temp[i] = nums1[p_nums1]
-                p_nums1 += 1
-            elif p_nums1 >= m:
-                temp[i] = nums2[p_nums2]
-                p_nums2 += 1
-            elif nums1[p_nums1] > nums2[p_nums2]:
-                temp[i] = nums2[p_nums2]
-                p_nums2 += 1
+        while j >= 0:
+            if i >= 0 and nums1[i] > nums2[j]:
+                nums1[k] = nums1[i]
+                i -= 1
             else:
-                temp[i] = nums1[p_nums1]
-                p_nums1 += 1
-
-        nums1[:] = temp
+                nums1[k] = nums2[j]
+                j -= 1
+            k -= 1  
