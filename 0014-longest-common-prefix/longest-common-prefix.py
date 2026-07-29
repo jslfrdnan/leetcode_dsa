@@ -9,5 +9,5 @@ class Solution(object):
             for s in strs:
                 if i == len(s) or s[i] != strs[0][i]:
                     return ret
-            ret += strs[0][i]
+            ret += s[i]
         return ret
