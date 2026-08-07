@@ -10,4 +10,4 @@ class Solution(object):
             complement = target - nums[i]
             if complement in map:
                 return [map[complement], i]
-            map[nums[i]] = i
+            map[nums[i]] = i  
