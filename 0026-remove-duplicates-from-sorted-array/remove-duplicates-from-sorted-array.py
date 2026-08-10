@@ -10,4 +10,3 @@ class Solution(object):
                 nums[left] = nums[right]
                 left += 1
         return left
-    
