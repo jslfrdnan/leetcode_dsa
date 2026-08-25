@@ -9,12 +9,12 @@ class Solution(object):
         closest = nums[0] + nums[1] + nums[2]
         cur = 0
         for i in range(len(nums)):
+            if i > 0 and nums[i] == nums[i - 1]:
+                continue 
             j = i + 1
             k = len(nums) - 1
-            while j < k:
+            while j < k:  
                 cur = nums[i] + nums[j] + nums[k]
-                #print([nums[i], nums[j], nums[k]], cur, closest)
-                #print(target - cur, target - closest)
                 if abs(target - cur) < abs(target - closest):
                     closest = cur
                 if cur == target:
