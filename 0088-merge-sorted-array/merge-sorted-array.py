@@ -18,4 +18,5 @@ class Solution(object):
             else:
                 nums1[k] = nums2[j]
                 j -= 1
-            k -= 1  
+            k -= 1
+        
