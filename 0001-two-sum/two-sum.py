@@ -11,5 +11,3 @@ class Solution(object):
             if complement in map:
                 return [map[complement], i]
             map[nums[i]] = i
-        return 
-            
