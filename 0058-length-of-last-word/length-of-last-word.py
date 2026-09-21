@@ -4,11 +4,11 @@ class Solution(object):
         :type s: str
         :rtype: int
         """
-        i = len(s) - 1
-        lenght = 0 
-        while s[i] == " ":
-            i -= 1
-        while s[i] != " " and i >= 0:
-            lenght += 1
-            i -= 1
-        return lenght
+        end = len(s) - 1
+        while s[end] == " ":
+            end -= 1
+        
+        start = end
+        while start >= 0 and s[start] != " ":
+            start -= 1
+        return end - start
