@@ -4,15 +4,17 @@ class Solution(object):
         :type x: int
         :rtype: int
         """
-        low = 0
-        high = x
-        while low <= high:
-            mid = (low + high) / 2
+        if x < 2:
+            return x
+        left, right = 0, x // 2
+
+        while left <= right:
+            mid = (left + right) // 2
             square = mid * mid
             if square == x:
                 return mid
-            elif square <= x:
-                low = mid + 1
+            elif square > x:
+                right = mid - 1
             else:
-                high = mid - 1
-        return high  
+                left = mid + 1
+        return right
